@@ -27,7 +27,7 @@ export default function Step3({ reduceStep }) {
 
     try {
       const res = await fetch(
-        "https://foodapp-back-1p78.onrender.com/api/auth/login",
+        "https://food-back-coz8.onrender.com/api/auth/login",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },

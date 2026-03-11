@@ -48,7 +48,7 @@ export default function Order() {
     const getCategories = async () => {
       try {
         const res = await axios.get(
-          "https://foodapp-back-1p78.onrender.com/api/categories",
+          "https://food-back-coz8.onrender.com/api/categories",
         );
         setNewCategories(res.data);
       } catch (err) {
@@ -62,7 +62,7 @@ export default function Order() {
     if (!newCategory.trim()) return;
 
     const res = await axios.post(
-      "https://foodapp-back-1p78.onrender.com/api/categories",
+      "https://food-back-coz8.onrender.com/api/categories",
       {
         categoryName: newCategory.trim(),
       },
@@ -107,7 +107,7 @@ export default function Order() {
 
     try {
       await axios.delete(
-        `https://foodapp-back-1p78.onrender.com/api/categories/${categoryId}`,
+        `https://food-back-coz8.onrender.com/api/categories/${categoryId}`,
       );
       setNewCategories(newCategories.filter((_, i) => i !== index));
       if (activeCategoryIndex === index) setActiveCategoryIndex(null);
@@ -158,7 +158,7 @@ export default function Order() {
       }
 
       const dishRes = await axios.post(
-        "https://foodapp-back-1p78.onrender.com/api/foods",
+        "https://food-back-coz8.onrender.com/api/foods",
         {
           foodName: newDish.name,
           price: newDish.price,
@@ -198,7 +198,7 @@ export default function Order() {
       const dishName = newCategories[catIndex].dishes[dishIndex].foodName;
 
       await axios.delete(
-        `https://foodapp-back-1p78.onrender.com/api/foods/${dishId}`,
+        `https://food-back-coz8.onrender.com/api/foods/${dishId}`,
       );
 
       const updated = [...newCategories];

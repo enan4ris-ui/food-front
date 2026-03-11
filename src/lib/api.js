@@ -18,14 +18,11 @@ export const signUpApi = {
 
 export const orderApi = {
   createOrder: async ({ user, foodOrderItems, totalPrice, address }) => {
-    const res = await fetch(
-      "https://foodapp-back-1p78.onrender.com/api/orders",
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ user, foodOrderItems, totalPrice, address }),
-      },
-    );
+    const res = await fetch("https://food-back-coz8.onrender.com/api/orders", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ user, foodOrderItems, totalPrice, address }),
+    });
 
     if (!res.ok) {
       const error = await res.json();
@@ -37,8 +34,8 @@ export const orderApi = {
 
   getOrders: async (userId = null) => {
     const url = userId
-      ? `https://foodapp-back-1p78.onrender.com/api/orders?userId=${userId}`
-      : "https://foodapp-back-1p78.onrender.com/api/orders";
+      ? `https://food-back-coz8.onrender.com/api/orders?userId=${userId}`
+      : "https://food-back-coz8.onrender.com/api/orders";
 
     const res = await fetch(url);
 
@@ -52,7 +49,7 @@ export const orderApi = {
 
   getOrderById: async (orderId) => {
     const res = await fetch(
-      `https://foodapp-back-1p78.onrender.com/api/orders/${orderId}`,
+      `https://food-back-coz8.onrender.com/api/orders/${orderId}`,
     );
 
     if (!res.ok) {

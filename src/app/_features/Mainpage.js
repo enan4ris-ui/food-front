@@ -40,7 +40,7 @@ export default function MainPage({ isCartOpen, openCart, closeCart }) {
       try {
         setLoading(true);
         const res = await axios.get(
-          "https://foodapp-back-1p78.onrender.com/api/categories",
+          "https://food-back-coz8.onrender.com/api/categories",
         );
         setCategories(res.data);
       } catch (err) {

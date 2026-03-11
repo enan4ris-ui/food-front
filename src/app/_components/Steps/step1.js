@@ -22,7 +22,7 @@ export default function Step1({ increaseStep }) {
 
     try {
       const res = await fetch(
-        "https://foodapp-back-1p78.onrender.com/api/auth/check-email",
+        "https://food-back-coz8.onrender.com/api/auth/check-email",
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },

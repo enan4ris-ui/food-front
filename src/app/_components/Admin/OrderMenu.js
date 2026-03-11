@@ -43,9 +43,7 @@ export default function OrdersPage({ activeTab, setActiveTab }) {
 
   const fetchOrders = async () => {
     try {
-      const res = await fetch(
-        "https://foodapp-back-1p78.onrender.com/api/orders",
-      );
+      const res = await fetch("https://food-back-coz8.onrender.com/api/orders");
       const response = await res.json();
       // Backend returns { success: true, data: orders }
       setOrders(response.data || response || []);
@@ -59,7 +57,7 @@ export default function OrdersPage({ activeTab, setActiveTab }) {
   const updateStatus = async (orderId, newStatus) => {
     try {
       const res = await fetch(
-        `https://foodapp-back-1p78.onrender.com/api/orders/${orderId}/status`,
+        `https://food-back-coz8.onrender.com/api/orders/${orderId}/status`,
         {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
